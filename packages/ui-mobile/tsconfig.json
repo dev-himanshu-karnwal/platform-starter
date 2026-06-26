@@ -1,0 +1,9 @@
+{
+  "extends": "@platform/tsconfig/react-native.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true
+  },
+  "include": ["src/**/*"]
+}

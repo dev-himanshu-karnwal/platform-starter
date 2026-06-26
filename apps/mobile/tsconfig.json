@@ -1,0 +1,12 @@
+{
+  "extends": "@platform/tsconfig/react-native.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@platform/ui-mobile": ["../../packages/ui-mobile/src/index.ts"]
+    },
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"],
+  "exclude": ["node_modules"]
+}

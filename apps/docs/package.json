@@ -1,0 +1,8 @@
+{
+  "name": "@platform/docs",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve ../../docs -p 4000"
+  }
+}

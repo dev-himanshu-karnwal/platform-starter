@@ -1,0 +1,69 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+
+  postgres:
+    profiles: [postgres]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: platform
+      POSTGRES_PASSWORD: platform
+      POSTGRES_DB: platform
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mongo:
+    profiles: [mongo]
+    image: mongo:7
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api/Dockerfile
+    ports:
+      - '3001:3001'
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      DATABASE_URL: postgresql://platform:platform@postgres:5432/platform?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: change-me-to-a-secure-secret-at-least-32-chars-long
+      CORS_ORIGINS: http://localhost:3000,http://localhost:3002
+    depends_on:
+      - redis
+    profiles: [postgres, api]
+
+  web:
+    build:
+      context: ..
+      dockerfile: docker/web/Dockerfile
+    ports:
+      - '3000:3000'
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001/api/v1
+    profiles: [web]
+
+  admin:
+    build:
+      context: ..
+      dockerfile: docker/admin/Dockerfile
+    ports:
+      - '3002:3002'
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001/api/v1
+    profiles: [admin]
+
+volumes:
+  redis_data:
+  postgres_data:
+  mongo_data:

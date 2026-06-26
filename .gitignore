@@ -1,0 +1,55 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+build
+.next
+out
+.turbo
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test
+coverage
+playwright-report
+test-results
+
+# Prisma
+packages/persistence-prisma/prisma/*.db
+packages/persistence-prisma/prisma/*.db-journal
+
+# Expo
+.expo
+apps/mobile/.expo
+
+# Electron
+apps/desktop/dist
+apps/desktop/out
+
+# Misc
+*.pem
+.vercel

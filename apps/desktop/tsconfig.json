@@ -1,0 +1,23 @@
+{
+  "extends": "@platform/tsconfig/base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "exactOptionalPropertyTypes": false,
+    "paths": {
+      "@/*": ["./src/renderer/*"],
+      "@platform/api-client": ["../../packages/api-client/src/index.ts"],
+      "@platform/hooks": ["../../packages/hooks/src/index.ts"],
+      "@platform/ui-web": ["../../packages/ui-web/src/index.ts"],
+      "@platform/contracts": ["../../packages/contracts/src/index.ts"],
+      "@platform/validation": ["../../packages/validation/src/index.ts"],
+      "@platform/errors": ["../../packages/errors/src/index.ts"],
+      "@platform/constants": ["../../packages/constants/src/index.ts"],
+      "@platform/theme": ["../../packages/theme/src/index.ts"],
+      "@platform/theme/tailwind": ["../../packages/theme/tailwind.preset.js"]
+    }
+  },
+  "include": ["src/renderer/**/*", "src/shared/**/*"],
+  "exclude": ["node_modules", "dist", "release"]
+}
