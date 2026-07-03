@@ -39,7 +39,7 @@
     "@platform/eslint-config": "workspace:*",
     "@platform/tsconfig": "workspace:*",
     "@types/react": "^19.0.2",
-    "@types/react-dom": "^19.0.2",
+    "@types/react-dom": "^19.2.3",
     "eslint": "^9.17.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
