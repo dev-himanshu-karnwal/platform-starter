@@ -28,17 +28,17 @@
     "syncpack": "syncpack fix-mismatches && syncpack format"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.27.11",
+    "@changesets/cli": "^2.31.1",
     "@commitlint/cli": "^19.6.1",
     "@commitlint/config-conventional": "^19.6.0",
     "@types/node": "^22.10.2",
     "husky": "^9.1.7",
     "lint-staged": "^15.3.0",
     "plop": "^4.0.1",
-    "prettier": "^3.4.2",
-    "prettier-plugin-tailwindcss": "^0.6.9",
+    "prettier": "^3.9.6",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "syncpack": "^13.0.0",
-    "turbo": "^2.3.3",
+    "turbo": "^2.10.6",
     "typescript": "^5.7.2"
   },
   "pnpm": {
